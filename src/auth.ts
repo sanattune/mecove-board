@@ -1,22 +1,16 @@
 import NextAuth from "next-auth";
-import Google from "next-auth/providers/google";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { db } from "@/lib/db";
+import { authConfig } from "@/auth.config";
 
 const trustedDomains = () =>
   (process.env.TRUSTED_DOMAINS ?? "").split(",").map((d) => d.trim()).filter(Boolean);
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  ...authConfig,
   adapter: PrismaAdapter(db),
-  providers: [Google],
-  callbacks: {
-    session({ session, user }) {
-      session.user.id = user.id;
-      session.user.role = user.role;
-      return session;
-    },
-  },
   events: {
+    // Keep DB role in sync on first sign-in
     async createUser({ user }) {
       if (!user.email || !user.id) return;
       const domain = user.email.split("@")[1];
@@ -27,8 +21,5 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         });
       }
     },
-  },
-  pages: {
-    signIn: "/login",
   },
 });

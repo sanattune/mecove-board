@@ -1,32 +1,33 @@
 # Implementation Phases
 
-## Phase 0: Scaffolding & Documentation ← CURRENT
+## Phase 0: Scaffolding & Documentation ✅ DONE
 **Goal:** Initialize project, create docs, set up tooling, define data model.
 
-- [ ] Create `docs/` directory with decisions and phases
-- [ ] Update `CLAUDE.md` with finalized decisions
-- [ ] Initialize Next.js 15 project (pnpm)
-- [ ] Install core dependencies
-- [ ] Configure shadcn/ui (dark mode, class strategy)
-- [ ] Set up Vitest
-- [ ] Define Prisma schema (User, Ticket, Comment)
-- [ ] Create `.env.local.example`
+- [x] Create `docs/` directory with decisions and phases
+- [x] Update `CLAUDE.md` with finalized decisions
+- [x] Initialize Next.js 15 project (pnpm)
+- [x] Install core dependencies
+- [x] Configure shadcn/ui tokens (dark mode, class strategy)
+- [x] Set up Vitest
+- [x] Define Prisma schema (User, Ticket, Comment)
+- [x] Create `.env.local.example`
 
 ---
 
-## Phase 1: Auth & User Management
+## Phase 1: Auth & User Management ✅ DONE
 **Goal:** Google OAuth login, domain-based access control, user approval system.
 
-- [ ] Auth.js v5 config with Google provider
-- [ ] Route middleware (protect all app routes)
-- [ ] Domain auto-trust logic (`@letsattune.com`, `@mecove.com`)
-- [ ] Restricted/pending user page (quirky story placeholder)
-- [ ] User management page (approve/revoke external users)
-- [ ] Session provider + user context
+- [x] Auth.js v5 config with Google provider
+- [x] Route middleware (protect all app routes)
+- [x] Domain auto-trust logic (`@letsattune.com`, `@mecove.com`)
+- [x] Restricted/pending user page (placeholder)
+- [x] User management page at `/settings/users` (approve/revoke)
+- [x] App shell: header, nav tabs, dark mode toggle, avatar
+- [x] ThemeProvider (light/dark, class strategy)
 
 ---
 
-## Phase 2: Main Board
+## Phase 2: Main Board ← NEXT
 **Goal:** Primary Kanban with TASK/SUBTASK, drag & drop, side panel editing.
 
 - [ ] Board layout with 5 fixed columns
