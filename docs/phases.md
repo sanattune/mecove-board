@@ -50,19 +50,19 @@
 
 ---
 
-## Phase 4: Hierarchy View & Comments ← NEXT
+## Phase 4: Hierarchy View & Comments ✅ DONE
 **Goal:** Tree-based planning view, inline editing, comments.
 
-- [ ] Hierarchy page (full page, Epic → Feature → Task → Subtask tree)
-- [ ] Expand/collapse nodes
-- [ ] Inline edit + inline add (child/sibling)
-- [ ] Keyboard shortcuts (Enter=sibling, Tab=child, Shift+Tab=outdent)
-- [ ] Comments in side panel (basic markdown)
-- [ ] Comment API routes
+- [x] Hierarchy page (full page, Epic → Feature → Task → Subtask tree)
+- [x] Expand/collapse nodes
+- [x] Inline edit + inline add (child/sibling)
+- [x] Keyboard shortcuts (Enter=sibling, Tab=child, Shift+Tab=outdent)
+- [x] Comments in side panel (basic markdown)
+- [x] Comment API routes
 
 ---
 
-## Phase 5: Archive, Filtering & Polish
+## Phase 5: Archive, Filtering & Polish ← NEXT
 **Goal:** Archive page, filters, dark mode, responsive polish, nav.
 
 - [ ] Archive page (browse + restore)

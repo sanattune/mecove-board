@@ -22,20 +22,26 @@ export async function PATCH(
     stuckReason,
     parentTicketId,
     featureId,
+    epicId,
   } = body;
 
-  // When featureId changes, derive epicId from the feature — never let callers set it directly
-  let derivedEpicId: string | null | undefined;
+  // epicId resolution:
+  // - If featureId is changing → auto-derive epicId from the feature (tasks)
+  // - If only epicId is provided directly → use it as-is (features linking to epics)
+  // - Otherwise → leave epicId unchanged
+  let resolvedEpicId: string | null | undefined;
   if (featureId !== undefined) {
     if (featureId) {
       const feature = await db.ticket.findUnique({
         where: { id: featureId },
         select: { epicId: true },
       });
-      derivedEpicId = feature?.epicId ?? null;
+      resolvedEpicId = feature?.epicId ?? null;
     } else {
-      derivedEpicId = null; // featureId cleared → clear epicId too
+      resolvedEpicId = null;
     }
+  } else if (epicId !== undefined) {
+    resolvedEpicId = epicId || null;
   }
 
   const ticket = await db.ticket.update({
@@ -50,7 +56,7 @@ export async function PATCH(
       ...(stuckReason !== undefined && { stuckReason: stuckReason || null }),
       ...(parentTicketId !== undefined && { parentTicketId: parentTicketId || null }),
       ...(featureId !== undefined && { featureId: featureId || null }),
-      ...(derivedEpicId !== undefined && { epicId: derivedEpicId }),
+      ...(resolvedEpicId !== undefined && { epicId: resolvedEpicId }),
     },
     include: {
       assignee: { select: { id: true, name: true, image: true } },
