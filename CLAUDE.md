@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**meCove Board** — a minimal Kanban board for a small team (~7-8 people), live at `jam.letsattune.com`. Emphasis on speed and clarity over features. See `.llm/prd.md` for the full PRD and `docs/decisions.md` for all finalized project decisions.
+**mecove-jam** — a minimal Kanban board for a small team (~7-8 people), live at `jam.letsattune.com`. Emphasis on speed and clarity over features. See `.llm/prd.md` for the full PRD and `docs/decisions.md` for all finalized project decisions.
 
 ## Tech Stack
 
