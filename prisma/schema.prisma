@@ -94,6 +94,7 @@ model VerificationToken {
 
 model Ticket {
   id          String       @id @default(cuid())
+  keyNumber   Int          @default(autoincrement())
   title       String
   description String?      @db.Text
   type        TicketType   @default(TASK)

@@ -27,30 +27,30 @@
 
 ---
 
-## Phase 2: Main Board ← NEXT
+## Phase 2: Main Board ✅ DONE
 **Goal:** Primary Kanban with TASK/SUBTASK, drag & drop, side panel editing.
 
-- [ ] Board layout with 5 fixed columns
-- [ ] Ticket card component (title, avatar, stuck badge)
-- [ ] Quick create (inline at bottom of each column)
-- [ ] Drag & drop (between columns + within column reorder)
-- [ ] Side panel (edit: title, description, type, assignee, status, stuck, links)
-- [ ] API routes: tickets CRUD + reorder
+- [x] Board layout with 5 fixed columns
+- [x] Ticket card component (title, avatar, stuck badge)
+- [x] Quick create (inline at bottom of each column)
+- [x] Drag & drop (between columns + within column reorder)
+- [x] Side panel (edit: title, description, type, assignee, status, stuck, links)
+- [x] API routes: tickets CRUD + reorder
 
 ---
 
-## Phase 3: Feature & Epic Boards
+## Phase 3: Feature & Epic Boards ✅ DONE
 **Goal:** Derived boards with auto-calculated status.
 
-- [ ] Feature Board page (FEATURE items, no drag/drop)
-- [ ] Epic Board page (EPIC items, no drag/drop)
-- [ ] Status auto-calculation from children
-- [ ] Stuck flag rollup from children
-- [ ] Side panel reuse for metadata editing
+- [x] Feature Board page (FEATURE items, no drag/drop)
+- [x] Epic Board page (EPIC items, no drag/drop)
+- [x] Status auto-calculation from children
+- [x] Stuck flag rollup from children
+- [x] Side panel reuse for metadata editing
 
 ---
 
-## Phase 4: Hierarchy View & Comments
+## Phase 4: Hierarchy View & Comments ← NEXT
 **Goal:** Tree-based planning view, inline editing, comments.
 
 - [ ] Hierarchy page (full page, Epic → Feature → Task → Subtask tree)
