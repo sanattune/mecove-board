@@ -28,8 +28,6 @@ interface HierarchyRowProps {
   onStartEdit: () => void;
   onEditChange: (v: string) => void;
   onEditBlur: () => void;
-  onEnter: () => void;
-  onTab: () => void;
   onShiftTab: () => void;
 }
 
@@ -44,8 +42,6 @@ export function HierarchyRow({
   onStartEdit,
   onEditChange,
   onEditBlur,
-  onEnter,
-  onTab,
   onShiftTab,
 }: HierarchyRowProps) {
   const { ticket, children, depth } = node;
@@ -63,15 +59,13 @@ export function HierarchyRow({
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       onEditBlur();
-      onEnter();
-    } else if (e.key === "Tab" && !e.shiftKey) {
-      e.preventDefault();
-      onEditBlur();
-      onTab();
     } else if (e.key === "Tab" && e.shiftKey) {
       e.preventDefault();
       onEditBlur();
       onShiftTab();
+    } else if (e.key === "Tab" && !e.shiftKey) {
+      e.preventDefault();
+      onEditBlur();
     } else if (e.key === "Escape") {
       onEditBlur();
     }

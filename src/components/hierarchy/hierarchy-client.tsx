@@ -1,18 +1,13 @@
 "use client";
 
-import { useState, useMemo, useCallback } from "react";
-import { Plus } from "lucide-react";
+import { useState, useMemo } from "react";
 import { HierarchyRow } from "./hierarchy-row";
 import { HierarchySidePanel } from "./hierarchy-side-panel";
 import {
   buildTree,
   flattenVisible,
-  siblingLinks,
-  childLinks,
-  CHILD_TYPE,
   type HierarchyTicket,
   type HierarchyUser,
-  type HierarchyTicketType,
 } from "./types";
 
 interface HierarchyClientProps {
@@ -42,40 +37,20 @@ export function HierarchyClient({ initialTickets, users }: HierarchyClientProps)
 
   // ── API helpers ──────────────────────────────────────────────────────────
 
-  const createItem = useCallback(async (
-    type: HierarchyTicketType,
-    parentData: Record<string, string | null>
-  ): Promise<HierarchyTicket | null> => {
-    const res = await fetch("/api/tickets", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        title: "Untitled",
-        type,
-        status: "TODO",
-        ...parentData,
-      }),
-    });
-    if (!res.ok) return null;
-    const ticket: HierarchyTicket = await res.json();
-    setTickets((prev) => [...prev, ticket]);
-    return ticket;
-  }, []);
-
-  const updateItem = useCallback(async (id: string, data: Record<string, unknown>) => {
+  const updateItem = async (id: string, data: Record<string, unknown>) => {
     setTickets((prev) => prev.map((t) => (t.id === id ? { ...t, ...data } : t)));
     await fetch(`/api/tickets/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     });
-  }, []);
+  };
 
-  const archiveItem = useCallback(async (id: string) => {
+  const archiveItem = async (id: string) => {
     setTickets((prev) => prev.filter((t) => t.id !== id));
     if (selectedId === id) setSelectedId(null);
     await fetch(`/api/tickets/${id}`, { method: "DELETE" });
-  }, [selectedId]);
+  };
 
   // ── Inline edit ──────────────────────────────────────────────────────────
 
@@ -94,24 +69,6 @@ export function HierarchyClient({ initialTickets, users }: HierarchyClientProps)
   }
 
   // ── Keyboard actions ─────────────────────────────────────────────────────
-
-  async function handleEnter(ticket: HierarchyTicket) {
-    const newTicket = await createItem(ticket.type, siblingLinks(ticket));
-    if (newTicket) {
-      startEdit(newTicket);
-    }
-  }
-
-  async function handleTab(ticket: HierarchyTicket) {
-    const childType = CHILD_TYPE[ticket.type];
-    if (!childType) return;
-    // Expand the parent so the new child is visible
-    setCollapsed((prev) => { const next = new Set(prev); next.delete(ticket.id); return next; });
-    const newTicket = await createItem(childType, childLinks(ticket));
-    if (newTicket) {
-      startEdit(newTicket);
-    }
-  }
 
   async function handleShiftTab(ticket: HierarchyTicket) {
     let update: Record<string, unknown> = {};
@@ -163,25 +120,10 @@ export function HierarchyClient({ initialTickets, users }: HierarchyClientProps)
               onStartEdit={() => startEdit(node.ticket)}
               onEditChange={setEditValue}
               onEditBlur={() => commitEdit(node.ticket)}
-              onEnter={() => handleEnter(node.ticket)}
-              onTab={() => handleTab(node.ticket)}
               onShiftTab={() => handleShiftTab(node.ticket)}
             />
           ))}
 
-          {/* Create root Epic */}
-          <div className="mt-3 pl-3">
-            <button
-              onClick={async () => {
-                const t = await createItem("EPIC", {});
-                if (t) startEdit(t);
-              }}
-              className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <Plus className="h-3 w-3" />
-              Epic
-            </button>
-          </div>
         </div>
       </div>
 
